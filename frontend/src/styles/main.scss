@@ -1,0 +1,1751 @@
+@import "./variables";
+@import "./private";
+@import "bootstrap/scss/bootstrap";
+
+// Custom global overrides
+body {
+  background-color: #ffffff;
+  color: #334155;
+  font-family: $font-family-sans-serif;
+  overflow-x: hidden;
+}
+
+// Global Custom Classes
+.bg-navy {
+  background-color: $navy-bg;
+}
+
+// Deep dark blue color matching the image design perfectly
+.text-dark-blue {
+  color: #0a1128 !important;
+}
+
+.header-section {
+  position: fixed;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px); // backdrop-blur-md
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5); // gray-200/50
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+
+  transition: all 300ms ease;
+
+  .logo-icon {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .logo-name {
+    height: 20px; // Slightly shorter than the icon to match typographical baselines nicely
+    width: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .navigation-btn {
+      display: grid !important;
+    }
+  }
+}
+
+.hero-section-wrapper {
+  background-color: rgb(250, 252, 255);
+  background-image: radial-gradient(rgb(203, 213, 225) 1px, transparent 1px);
+  background-size: 32px 32px;
+  position: relative;
+  overflow: hidden;
+  padding-top: 7rem !important; // pt-28
+  padding-bottom: 4rem; // pb-16
+
+  @media (min-width: 1024px) {
+    padding-top: 10rem; // lg:pt-40
+    padding-bottom: 8rem; // lg:pb-32
+  }
+
+  // Fixed dimensions container window to contain text items safely
+  .hero-carousel-mask {
+    height: 140px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: 768px) {
+      height: 150px;
+    }
+  }
+
+  // Carousel Dot Pill Custom Layout
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.active {
+      width: 28px;
+      background-color: #0d6efd;
+      border-radius: 4px;
+    }
+  }
+
+  .schedule-demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    flex-shrink: 0;
+    white-space: nowrap;
+    outline: none;
+
+    width: 100%;
+    height: 3.5rem; // h-14
+
+    padding: 0 2rem; // px-8
+
+    border: 2px solid #e2e8f0; // slate-200
+    border-radius: 9999px;
+
+    background-color: #ffffff;
+    color: #334155; // slate-700
+
+    font-size: 1.125rem; // text-lg
+    font-weight: 600;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); // shadow-xs
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    // Hover
+    &:hover {
+      background-color: #f8fafc; // slate-50
+      color: #0f172a; // slate-900
+    }
+
+    // Focus
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    // Disabled
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    // aria-invalid
+    &[aria-invalid="true"] {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    // SVG
+    svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      width: auto;
+    }
+  }
+
+  .start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    outline: none;
+    width: 100%;
+    height: 3.5rem; // h-14
+    padding: 0 2rem; // px-8
+    border: none;
+    border-radius: 9999px;
+    font-size: 1.125rem; // text-lg
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(to right, #004aad, #0062ff);
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    // Hover
+    &:hover {
+      background: linear-gradient(to right, #003d8d, #004aad);
+      transform: translateY(-2px);
+      box-shadow: 0 25px 35px rgba(59, 130, 246, 0.3);
+    }
+
+    // Focus
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    // Disabled
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    // Invalid
+    &[aria-invalid="true"] {
+      border: 1px solid #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    // SVG inside button
+    svg {
+      pointer-events: none;
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      width: auto;
+    }
+  }
+
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem; // gap-6
+    margin-top: 2.5rem; // mt-10
+    padding: 0 1rem; // px-4
+
+    font-size: 0.875rem; // text-sm
+    font-weight: 500;
+    color: #64748b; // slate-500
+
+    @media (min-width: 768px) {
+      gap: 2.5rem; // md:gap-10
+    }
+    .featureItem {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .icon {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .success {
+      color: #22c55e; // green-500
+    }
+
+    .warning {
+      color: #f59e0b; // amber-500
+    }
+  }
+}
+
+.features-section-wrapper {
+  .container {
+    .text-center {
+      h2 {
+        color: oklch(20.8% 0.042 265.755);
+        font-size: 3rem;
+      }
+
+      p {
+        color: #64748b;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .feature-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid $card-border-color;
+    border-radius: 16px;
+    padding: 2rem 1.5rem 1.5rem; // extra top padding to balance the border line
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+    overflow: hidden;
+
+    // Dynamic top border using CSS Variable
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--accent-color, #0d6efd); // Defaults to blue
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    // Hover states
+    &:hover {
+      transform: translateY(-6px);
+      // Dynamic soft glow shadow based on the icon's primary color!
+      box-shadow: 0 12px 30px var(--accent-bg, rgba(13, 110, 253, 0.06));
+      border-color: var(--accent-color, rgba(13, 110, 253, 0.15));
+
+      &::before {
+        transform: scaleX(1);
+      }
+    }
+
+    // Dynamic Icon Background Container
+    .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      background-color: var(--accent-bg); // Inherited dynamic soft background
+      color: var(--accent-color); // Inherited dynamic icon color
+      transition: transform 0.2s ease;
+    }
+
+    &:hover .icon-wrapper {
+      transform: scale(1.05);
+    }
+  }
+
+  // Custom checkmark icon style inside lists
+  .check-wrapper {
+    width: 22px;
+    height: 22px;
+    background-color: var(--accent-bg); // Matches the soft background theme
+    color: var(--accent-color); // Matches the primary accent theme
+  }
+}
+
+.value-prop-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid $card-border-color;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  // Hidden dynamic border running around the card's rounded edge on hover
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    border: 2px solid var(--accent-color, #0d6efd);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  // Hover animations
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px var(--accent-bg, rgba(13, 110, 253, 0.05));
+    border-color: transparent; // Hides default border so the custom colored border shines through
+
+    &::before {
+      opacity: 1; // Reveals the custom color border outline
+    }
+
+    .learn-more-link {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+  }
+
+  // Soft icon background wrapper
+  .value-prop-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    background-color: var(--accent-bg);
+    color: var(--accent-color);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .value-prop-icon-wrapper {
+    transform: scale(1.05);
+  }
+
+  // Dynamic "Learn More" element at the bottom
+  .learn-more-link {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+}
+
+.steps-section-wrapper {
+  margin: auto;
+  padding: 3rem;
+  border-radius: 40px;
+  background-color: $navy-dark;
+  position: relative;
+  overflow: hidden;
+
+  .steps-intro-text {
+    font-size: 1.125rem;
+    color: oklch(70.4% 0.04 256.788);
+    line-height: 1.625;
+    max-width: 28rem;
+  }
+
+  // Left side timeline track
+  .timeline-track {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 24px; // Perfectly aligns with the 48px circle centers
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background-color: $timeline-line;
+      z-index: 1;
+    }
+  }
+
+  // Interactive point node
+  .timeline-point-container {
+    width: 48px;
+    height: 48px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Double Ring Circle Pattern (Outer Ring)
+  .timeline-outer-ring {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(13, 110, 253, 0.2); // Soft semi-transparent blue ring
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Inner Solid Dot
+    .timeline-inner-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: $timeline-blue;
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Individual timeline item wrapper
+  .timeline-item {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    text-decoration: none;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Step Card Layout
+  .timeline-card {
+    flex: 1;
+    background-color: $timeline-card-bg;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #475569;
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: color 0.3s ease;
+    }
+
+    .step-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .step-desc {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+      transition: color 0.3s ease;
+    }
+  }
+
+  // When hovering over the item wrapper, trigger transitions on both card and node:
+  .timeline-item:hover {
+    .timeline-card {
+      background-color: $timeline-card-active;
+      border-color: rgba(13, 110, 253, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+      .step-num {
+        color: #64748b;
+      }
+      .step-title {
+        color: $timeline-blue; // Title goes bright blue on hover
+      }
+      .step-desc {
+        color: #cbd5e1; // Description brightens slightly
+      }
+    }
+
+    // Double ring scales up and glows
+    .timeline-outer-ring {
+      border-color: rgba(13, 110, 253, 0.5);
+      box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
+      transform: scale(1.15);
+
+      .timeline-inner-dot {
+        transform: scale(1.2);
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.8);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    margin: 1rem;
+    padding: 2rem 1.25rem;
+    border-radius: 24px;
+
+    .timeline-item {
+      gap: 1rem;
+    }
+
+    .timeline-card {
+      padding: 1.5rem;
+
+      .step-title {
+        font-size: 1.25rem;
+      }
+    }
+  }
+}
+
+.demo-section-wrapper {
+  min-height: 850px;
+  background-color: #f8fafc;
+
+  .interactive-toggle-pill {
+    background-color: #ffffff;
+    border: 1px solid $border-grey;
+    border-radius: 50px;
+    padding: 6px;
+    display: inline-flex;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+
+    button {
+      border: none;
+      background: transparent;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+
+      &.active {
+        background-color: $light-blue-bg;
+        color: $primary-blue;
+      }
+    }
+  }
+
+  .showcase-subcard {
+    background: #ffffff;
+    border: 1px solid $border-grey;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+
+    .check-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    &.active-card {
+      border-color: rgba($primary-blue, 0.15);
+      box-shadow: 0 10px 25px rgba($primary-blue, 0.05);
+    }
+  }
+
+  .staggered-phone-grid {
+    display: flex;
+    gap: 1.5rem;
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 3rem;
+
+    .phone-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      flex: 1;
+
+      &.offset-column {
+        transform: translateY(40px);
+        margin-top: 25px;
+      }
+    }
+
+    .phone-mockup-frame {
+      background: #000000;
+      border: 10px solid #0f172a;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 9 / 18.5;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 364px;
+      width: 200px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      &:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+    }
+  }
+
+  /* Refined Dashboard Menu Items */
+  .dashboard-menu-item {
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent; /* Left accent indicator border */
+    border-radius: 0 16px 16px 0;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .dashboard-thumb-preview {
+      width: 80px;
+      height: 52px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid $border-grey;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .transition-all {
+      transition: color 0.2s ease;
+    }
+
+    /* Active State matching design details */
+    &.active-menu-item {
+      background: #ffffff;
+      border-color: $border-grey;
+      border-left-color: $primary-blue; /* Highlight blue border stroke on left edge */
+      box-shadow: 0 10px 30px rgba($primary-blue, 0.06);
+
+      h6 {
+        color: $primary-blue;
+      }
+    }
+
+    &:hover:not(.active-menu-item) {
+      background: rgba(255, 255, 255, 0.6);
+      border-left-color: rgba($primary-blue, 0.3);
+      transform: translateX(3px);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .staggered-phone-grid {
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+
+      .phone-column {
+        gap: 0.75rem;
+
+        &.offset-column {
+          transform: translateY(20px);
+          margin-top: 25px;
+        }
+      }
+
+      .phone-mockup-frame {
+        border-width: 5px;
+        border-radius: 24px;
+      }
+    }
+  }
+}
+
+.cta-section-wrapper {
+  .cta-banner-wrapper {
+    background: $cta-gradient;
+    border-radius: 40px; // Highly rounded corners matching mockup
+    padding: 4.5rem 5rem;
+    box-shadow: 0 20px 50px rgba(13, 110, 253, 0.15);
+    position: relative;
+    overflow: hidden;
+    text-align: left; // Left-aligned copy
+
+    // Lightning Bolt Accent Badge
+    .bolt-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-title {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .cta-desc {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    // Right Side Stacked Action Buttons
+    .cta-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+      max-width: 280px;
+
+      .btn-cta-primary {
+        background-color: #ffffff;
+        color: $primary-text;
+        border: none;
+        font-weight: 700;
+        border-radius: 14px; // Squircle pill layout
+        padding: 1rem 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.25s ease-in-out;
+
+        &:hover {
+          background-color: #f8fafc;
+          transform: translateY(-2px);
+        }
+      }
+
+      .btn-cta-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-weight: 700;
+        border-radius: 14px;
+        padding: 1rem 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease-in-out;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.18);
+          border-color: rgba(255, 255, 255, 0.4);
+          transform: translateY(-2px);
+        }
+      }
+    }
+
+    @media (max-width: 991px) {
+      padding: 3rem 2.5rem;
+      text-align: center;
+
+      .bolt-badge {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-desc {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 2.5rem;
+      }
+
+      .cta-actions-stack {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 576px) {
+      border-radius: 24px;
+      padding: 2.5rem 1.5rem;
+
+      .cta-title {
+        font-size: 2rem;
+      }
+    }
+  }
+}
+
+.pricing-section-wrapper {
+  .pricing-badge-capsule {
+    background-color: #ffffff;
+    border: 1px solid $card-border;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $primary-blue;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pricing-cards-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3.5rem;
+
+    @media (max-width: 991px) {
+      flex-direction: column;
+      gap: 3rem;
+    }
+  }
+
+  .pricing-card-base {
+    background: #ffffff;
+    border: 1px solid $card-border;
+    border-radius: 28px;
+    padding: 3rem 2.25rem;
+    flex: 1;
+    max-width: 360px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+    min-height: 600px;
+
+    .plan-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: $text-dark;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+
+      .price-suffix {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+    }
+
+    .plan-description {
+      font-size: 0.9rem;
+      color: $muted-gray;
+      line-height: 1.5;
+      margin-bottom: 1.75rem;
+      min-height: 45px;
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.925rem;
+        font-weight: 500;
+        color: #334155;
+
+        .check-icon-svg {
+          color: $primary-blue;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .btn-action-tier {
+      width: 100%;
+      border-radius: 50px;
+      padding: 0.9rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: $text-dark;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+      }
+    }
+
+    .sub-tier-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-top: 12px;
+      display: block;
+    }
+  }
+
+  .pricing-card-base.tier-highlight-popular {
+    background: linear-gradient(180deg, #0056fd 0%, #0066ff 100%);
+    border: none;
+    box-shadow: 0 25px 50px rgba(0, 102, 255, 0.22);
+    transform: scale(1.06);
+    z-index: 2;
+    position: relative;
+
+    @media (max-width: 991px) {
+      transform: scale(1);
+    }
+
+    .popular-floating-tag {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #0066ff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    .plan-name,
+    .plan-price,
+    .plan-price .price-suffix {
+      color: #ffffff;
+    }
+
+    .plan-description {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .features-list {
+      li {
+        color: rgba(255, 255, 255, 0.95);
+
+        .check-icon-svg {
+          color: rgba(255, 255, 255, 0.6);
+        }
+      }
+    }
+
+    .btn-action-tier {
+      background: #ffffff;
+      border: none;
+      color: $primary-blue;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+      &:hover {
+        background: #f8fafc;
+        transform: translateY(-1px);
+      }
+    }
+
+    .sub-tier-label {
+      color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+.about-section-wrapper {
+  background-color: #ffffff;
+  color: $text-dark-blue;
+
+  // Global Section Tag
+  .badge-mission-capsule {
+    background-color: #ecf3ff;
+    color: $brand-blue;
+    padding: 6px 14px;
+    font-size: 0.825rem;
+    font-weight: 600;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(0, 102, 255, 0.08);
+  }
+
+  // Header Title and Description
+  .about-hero-title {
+    font-size: 2.85rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .about-hero-desc {
+    color: $text-secondary;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  // 2x2 Stats Card Layout
+  .stat-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-metric-card {
+      background: #ffffff;
+      border: 1px solid $border-light;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: $text-dark-blue;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: $text-dark-blue;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+
+      .stat-subtext {
+        font-size: 0.72rem;
+        color: #94a3b8;
+        margin: 0;
+      }
+    }
+  }
+
+  // Blockquote / Focus Segment Box
+  .mission-quote-banner {
+    background: linear-gradient(135deg, #f0f5ff 0%, #e3edff 100%);
+    border-radius: 28px;
+    padding: 3.5rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+
+    @media (max-width: 991px) {
+      flex-direction: column;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      gap: 1.5rem;
+    }
+
+    .quote-icon-container {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $brand-blue;
+      box-shadow: 0 10px 25px rgba(0, 102, 255, 0.08);
+      flex-shrink: 0;
+
+      @media (max-width: 991px) {
+        margin: 0 auto;
+      }
+    }
+
+    .quote-content {
+      .quote-header {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: $text-dark-blue;
+        margin-bottom: 0.75rem;
+      }
+      .quote-para {
+        color: $text-secondary;
+        font-size: 1rem;
+        line-height: 1.5;
+        margin: 0;
+        max-width: 750px;
+      }
+    }
+  }
+
+  // Pillars / Core Values Grid
+  .pillar-card {
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    text-align: left;
+
+    .pillar-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+
+      // Card-specific custom colored icons and tints
+      &.bg-blue-subtle {
+        background-color: #eef4ff;
+        color: #2f72ee;
+      }
+      &.bg-green-subtle {
+        background-color: #edfbf4;
+        color: #20c997;
+      }
+      &.bg-purple-subtle {
+        background-color: #f8eeff;
+        color: #9b51e0;
+      }
+      &.bg-orange-subtle {
+        background-color: #fff3ea;
+        color: #fd7e14;
+      }
+    }
+
+    .pillar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: $text-dark-blue;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.9rem;
+      color: $text-secondary;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+
+  // Why Choose FastoPay Layout Section
+  .why-fastopay-grid {
+    margin-top: 6rem;
+
+    .why-heart-badge {
+      width: 40px;
+      height: 40px;
+      background: #fff0f2;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4444;
+      margin-bottom: 1.5rem;
+    }
+
+    .why-main-heading {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: $text-dark-blue;
+    }
+
+    .why-checkmark-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #334155;
+
+        .checkmark-circle {
+          color: $brand-blue;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    // Technical Excellence Card Wrapper (Right-Hand Box)
+    .tech-excellence-card {
+      background: #ffffff;
+      border: 1px solid $border-light;
+      border-radius: 32px;
+      padding: 3rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+
+      @media (max-width: 576px) {
+        padding: 2rem 1.5rem;
+      }
+
+      .tech-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: $text-dark-blue;
+        margin-bottom: 2rem;
+      }
+
+      .tech-item-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .tech-dot-indicator {
+          width: 8px;
+          height: 8px;
+          background-color: #20c997; // Pure active green dot
+          border-radius: 50%;
+          margin-top: 6px;
+          flex-shrink: 0;
+        }
+
+        .tech-item-content {
+          h6 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: $text-dark-blue;
+            margin-bottom: 0.25rem;
+          }
+          p {
+            font-size: 0.85rem;
+            color: $text-secondary;
+            margin: 0;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+  }
+}
+
+.contact-section-wrapper {
+  background-color: $navy-bg;
+  border-top: 1px solid $border-dark;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  .brand-name {
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+
+  .brand-description {
+    color: $text-muted-gray;
+    line-height: 1.6;
+    max-width: 330px;
+  }
+
+  .column-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  // Anchor & Link Transitions
+  .footer-link {
+    color: $text-muted-gray;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  // Social Channels Links
+  .social-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    color: $text-muted-gray;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    i {
+      font-size: 1.1rem;
+    }
+  }
+
+  // App Store Download Hover states
+  .store-badge-link {
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+  }
+
+  // Contact Info Specific Styles
+  .contact-info-list {
+    color: $text-muted-gray;
+
+    .text-primary-blue {
+      color: $primary-blue !important;
+    }
+  }
+
+  // Horizontal Divider Line
+  .footer-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 3rem 0 1.5rem 0 !important;
+    opacity: 1;
+  }
+
+  // Bottom Status Indicators
+  .footer-bottom-text {
+    font-size: 0.75rem;
+    color: $text-muted-gray;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+
+    .status-indicator {
+      font-weight: 600;
+    }
+
+    .status-operational {
+      color: #10b981; // Emerald Green active system marker
+      font-weight: 700;
+    }
+  }
+}
+
+.interface-features-container {
+  background-color: #ffffff;
+  border-radius: $card-border-radius;
+  padding: 4.5rem 3rem;
+  box-shadow: $shadow-soft;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  text-align: center;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: $dark-title-color;
+    margin-bottom: 3.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  // Row Grid Config
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem 2rem;
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  // Individual Feature Item Box
+  .feature-item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    // Squircle Icon Boxes
+    .feature-icon-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+      }
+
+      // Colorful Gradients/Solids matching the design
+      &.bg-blue {
+        background: linear-gradient(135deg, #0d6efd 0%, #0056fd 100%);
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2);
+      }
+
+      &.bg-green {
+        background: linear-gradient(135deg, #00b074 0%, #009661 100%);
+        box-shadow: 0 8px 20px rgba(0, 176, 116, 0.2);
+      }
+
+      &.bg-purple {
+        background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
+      }
+
+      &.bg-orange {
+        background: linear-gradient(135deg, #ff6b00 0%, #e65c00 100%);
+        box-shadow: 0 8px 20px rgba(255, 107, 0, 0.2);
+      }
+    }
+
+    .feature-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: $dark-title-color;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.825rem;
+      color: $muted-desc-color;
+      line-height: 1.5;
+      max-width: 200px;
+      margin: 0;
+    }
+  }
+}
+
+.login-page-wrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+
+  .login-container {
+    max-width: 1000px;
+  }
+
+  .auth-card {
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    min-height: 600px;
+  }
+
+  /* Logo Styling */
+  .logo-icon {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .logo-name {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Customs Input Fields */
+  .input-group-custom {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .form-control {
+      padding: 11px 16px 11px 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.2s ease-in-out;
+      width: 100%;
+
+      &:focus {
+        border-color: $primary-blue;
+        box-shadow: 0 0 0 4px rgba($primary-blue, 0.1);
+        outline: none;
+      }
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0;
+
+      &:hover {
+        color: $dark-blue;
+      }
+    }
+  }
+
+  .forgot-link {
+    font-size: 0.8rem;
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+
+  /* Right Accent Sidebar Panel */
+  .accent-side-block {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    position: relative;
+    overflow: hidden;
+
+    .accent-bg-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0) 70%
+      );
+      top: -50px;
+      right: -50px;
+      border-radius: 50%;
+    }
+
+    .bg-white-subtle {
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Glassmorphism card at bottom */
+    .glass-metric-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+
+      .metric-icon-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+      }
+    }
+  }
+  .form-control.is-invalid {
+    border-color: #ef4444 !important;
+    background-image: none; // Removes bootstrap background warning icon to keep it minimal
+
+    &:focus {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+    }
+  }
+
+  .error-message {
+    color: #ef4444;
+    font-size: 0.775rem;
+    font-weight: 500;
+    margin-top: 5px;
+    text-align: left;
+  }
+}
+
+.global-suspense-loader {
+  animation: fadeIn 0.3s ease-out forwards;
+
+  .spinner-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border: 3.5px solid rgba($primary-blue, 0.1);
+    border-radius: 50%;
+    border-top-color: $primary-blue;
+    animation: spin 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  h6 {
+    color: $dark-blue;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+}
+
+/* Structural Keyframe Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,164 @@
+$primary-blue: #0284c7;
+$dark-blue: #0f172a;
+$light-bg: #f8fafc;
+$border-grey: rgba(229, 231, 235, 0.8);
+
+$sidebar-width: 260px;
+$header-height: 70px;
+
+.admin-layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: $light-bg;
+
+  /* ==========================================
+     1. SIDEBAR BLOCK PANEL STYLING
+     ========================================== */
+  .admin-sidebar {
+    width: $sidebar-width;
+    background-color: #ffffff;
+    border-right: 1px solid $border-grey;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .sidebar-header {
+      height: $header-height;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid $border-grey;
+
+      .logo-icon {
+        height: 28px;
+        width: auto;
+      }
+      .logo-name {
+        height: 16px;
+        width: auto;
+      }
+      .mobile-close-btn {
+        color: $dark-blue;
+      }
+    }
+
+    .sidebar-menu {
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: #64748b;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+
+        .menu-icon {
+          font-size: 1.2rem;
+        }
+
+        &:hover {
+          color: $primary-blue;
+          background-color: #f0f9ff;
+        }
+
+        &.active {
+          color: #ffffff;
+          background-color: $primary-blue;
+        }
+      }
+    }
+
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid $border-grey;
+
+      .logout-btn {
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        padding: 0.6rem;
+        font-weight: 500;
+        border-radius: 8px;
+        &:hover {
+          background-color: #fef2f2;
+        }
+      }
+    }
+  }
+
+  /* ==========================================
+     2. RIGHT CONTAINER STACK (HEADER + MAIN + FOOTER)
+     ========================================== */
+  .admin-main-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-left: $sidebar-width; /* Push main block away from desktop pinned sidebar */
+    min-width: 0;
+    min-height: 100vh;
+  }
+
+  .admin-header {
+    height: $header-height;
+    background-color: #ffffff;
+    border-bottom: 1px solid $border-grey;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+    }
+  }
+
+  .admin-content-outlet {
+    flex-grow: 1;
+  }
+
+  .admin-footer {
+    background-color: #ffffff;
+    border-top: 1px solid $border-grey;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1030;
+  }
+
+  /* ==========================================
+     3. RESPONSIVE MEDIA QUERIES BREAKPOINTS
+     ========================================== */
+  @media (max-width: 991.98px) {
+    .admin-sidebar {
+      transform: translateX(
+        -100%
+      ); /* Completely hide sidebar panel offscreen */
+
+      &.sidebar-open {
+        transform: translateX(0); /* Slide container inside screen */
+      }
+    }
+
+    .admin-main-container {
+      margin-left: 0 !important; /* Take full viewport space since sidebar handles as popup canvas drawer */
+    }
+  }
+}

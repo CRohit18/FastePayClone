@@ -1,0 +1,11 @@
+# Ignore build outputs
+dist/
+build/
+.next/
+
+# Ignore dependencies
+node_modules/
+
+# Ignore lockfiles
+package-lock.json
+yarn.lock

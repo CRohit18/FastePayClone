@@ -1,0 +1,64 @@
+// Import Bootstrap source files
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/utilities";
+
+/* --- Core Theme Colors (Latest Config) --- */
+$primary: #0d6efd;
+$secondary: #00d2c4;
+$primary-blue: #0284c7;
+$dark-blue: #0f172a;
+$brand-blue: #0066ff;
+$timeline-blue: #0d6efd;
+
+/* --- Backgrounds & Panels --- */
+$navy-bg: #030816;
+$navy-dark: #030712;
+$card-bg-dark: #081229;
+$light-bg: #f8fafc;
+$light-blue-bg: #f0f9ff;
+$bg-light-gray: #f8fafc;
+
+/* --- Typography Colors --- */
+$text-dark: #0a1128;
+$text-dark-blue: #0a1128;
+$dark-title-color: #0a1128;
+$primary-text: #0d6efd;
+$text-secondary: #64748b;
+$muted-gray: #64748b;
+$muted-desc-color: #64748b;
+$text-muted-gray: #94a3b8;
+
+/* --- Borders & Dividers --- */
+$border-color: #e2e8f0;
+$card-border-color: #e2e8f0;
+$card-border: #e2e8f0;
+$border-light: #e2e8f0;
+$border-grey: rgba(229, 231, 235, 0.8);
+$border-dark: #09122c;
+
+/* --- Timelines & Gradients --- */
+$timeline-line: #1e293b;
+$timeline-card-bg: rgba(30, 41, 59, 0.2);
+$timeline-card-active: rgba(30, 41, 59, 0.6);
+$cta-gradient: linear-gradient(135deg, #0d6efd 0%, #3b44b3 60%, #2a2f8f 100%);
+
+/* --- Structural Elevators --- */
+$card-border-radius: 36px;
+$shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.04);
+
+// 2. Custom Gradients
+$blue-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+$dark-gradient: linear-gradient(180deg, #0a1128 0%, #030611 100%);
+$purple-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+
+// 3. Typography
+$font-family-sans-serif:
+  "Plus Jakarta Sans",
+  "Inter",
+  system-ui,
+  -apple-system,
+  sans-serif;
